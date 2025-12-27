@@ -1,0 +1,29 @@
+import humans.Employee;
+import humans.Human;
+import humans.Student;
+import interfaces.ILearn;
+import interfaces.IWork;
+
+public class Main {
+    public static void main(String[] args) {
+        Student student = new Student(18, "Malika", false, "MT2502", 3.5f);
+        Human human = new Employee(32, "Alex", true, "Developer", 2000f);
+        IWork worker = new Employee(45, "Sara", true,"Manager", 3000f);
+        ILearn learner = new Student(18, "Madina", false, "ST2502", 3.2f);
+
+        student.introduce();
+        student.study();
+        student.takeExam();
+        student.showStudentId();
+        student.showInfo();
+
+        human.introduce();
+        human.showInfo();
+
+        worker.doTask();
+        worker.attendMeeting();
+
+        learner.study();
+        learner.takeExam();
+    }
+}
