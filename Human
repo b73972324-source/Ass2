@@ -1,0 +1,32 @@
+package humans;
+
+public abstract class Human {
+    protected int age;
+    protected String name;
+    protected boolean isMale;
+
+    public Human(int age, String name, boolean isMale){
+        this.age = age;
+        this.name = name;
+        this.isMale = isMale;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public int getAge(){
+        return age;
+    }
+
+    public boolean isMale() {
+        return isMale;
+    }
+
+    public void introduce(){
+        System.out.println("Hello, my name is " + name);
+    }
+
+    public abstract void showInfo();
+
+}
