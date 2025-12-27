@@ -1,0 +1,52 @@
+package humans;
+
+import interfaces.ILearn;
+
+public final class Student extends Human implements ILearn {
+    private final String studentId;  // ✓ final поле
+    private float gpa;
+
+    public Student(int age, String name, boolean isMale, String studentId, float gpa) {
+        super(age, name, isMale);
+        this.studentId = studentId;
+        this.gpa = gpa;
+    }
+
+    @Override
+    public void study() {
+        System.out.println("Student is studying");
+    }
+
+    @Override
+    public void takeExam() {
+        System.out.println("Student takes an exam");
+    }
+
+    @Override
+    public void showInfo() {
+        System.out.println("Student: " + getName() + ", GPA: " + gpa);  // ← Используй геттер
+    }
+
+    public final void showStudentId() {  // ✓ final метод
+        System.out.println("Student ID: " + studentId);
+    }
+
+    // Геттеры и сеттеры (рекомендуется добавить)
+    public String getStudentId() {
+        return studentId;
+    }
+
+    public float getGpa() {
+        return gpa;
+    }
+
+    public void setGpa(float gpa) {
+        this.gpa = gpa;
+    }
+
+    // Можно переопределить introduce() (опционально)
+    @Override
+    public void introduce() {
+        System.out.println("Hello, I'm a student named " + getName());
+    }
+}
