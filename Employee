@@ -1,0 +1,63 @@
+package humans;
+
+import interfaces.ILearn;
+import interfaces.IWork;
+
+public class Employee extends Human implements ILearn, IWork {
+    private String position;
+    private float salary;
+
+    public Employee(int age, String name, boolean isMale, String position, float salary) {
+        super(age, name, isMale);
+        this.position = position;
+        this.salary = salary;
+    }
+
+    @Override
+    public void study() {
+        System.out.println("Employee learns new skills");
+    }
+
+    @Override
+    public void takeExam() {
+        System.out.println("Employee passes certification");
+    }
+
+    @Override
+    public void doTask() {
+        System.out.println("Employee works as " + position);
+    }
+
+    @Override
+    public void attendMeeting() {
+        System.out.println("Employee attends meeting");
+    }
+
+    @Override
+    public void showInfo() {
+        System.out.println("Employee: " + getName() + ", salary: " + salary); // ← Исправлено
+    }
+
+    // Геттеры и сеттеры
+    public String getPosition() {
+        return position;
+    }
+
+    public void setPosition(String position) {
+        this.position = position;
+    }
+
+    public float getSalary() {
+        return salary;
+    }
+
+    public void setSalary(float salary) {
+        this.salary = salary;
+    }
+
+    // Переопределение introduce() (опционально)
+    @Override
+    public void introduce() {
+        System.out.println("Hello, I'm an employee named " + getName());
+    }
+}
